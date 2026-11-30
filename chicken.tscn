@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c2obgegyii1fe"]
+
+[ext_resource type="Script" uid="uid://b0wh3s6i0vbgh" path="res://chicken.gd" id="1_chicken_script"]
+[ext_resource type="PackedScene" path="res://chicken_stylized.glb" id="2_chicken_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chicken"]
+size = Vector3(0.45, 0.65, 0.6)
+
+[node name="Chicken" type="CharacterBody3D" groups=["animal"]]
+script = ExtResource("1_chicken_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.325, 0)
+shape = SubResource("BoxShape3D_chicken")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="ChickenModel" parent="Visuals" instance=ExtResource("2_chicken_model")]
+
+[node name="MouthPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, -0.36)

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cmilkmachn001"]
+
+[ext_resource type="Script" path="res://tasks/task_zone.gd" id="1_tz"]
+[ext_resource type="PackedScene" path="res://assets/props/milking_machine.glb" id="2_mlk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mlk"]
+radius = 1.55
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_solid"]
+height = 0.82
+radius = 0.25
+
+[node name="MilkingMachine" type="Area3D" groups=["animal_task"]]
+script = ExtResource("1_tz")
+zone_type = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_mlk")
+
+[node name="SolidBody" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SolidBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+shape = SubResource("CylinderShape3D_solid")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="MilkerMesh" parent="Visuals" instance=ExtResource("2_mlk")]

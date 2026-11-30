@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Тяжёлые бинарники плагина и старый архив моделей
+addons/ziva_agent/
+_old_animals_archive/
+*.tmp
+

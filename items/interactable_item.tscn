@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c7item0base01"]
+
+[ext_resource type="Script" path="res://items/interactable_item.gd" id="1_item_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_item"]
+size = Vector3(0.22, 0.1, 0.38)
+
+[node name="InteractableItem" type="RigidBody3D" groups=["interactable"]]
+collision_layer = 1
+collision_mask = 1
+mass = 0.6
+continuous_cd = true
+script = ExtResource("1_item_script")
+item_name = "Ключ"
+is_suspicious = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_item")
+
+[node name="Visuals" type="Node3D" parent="."]

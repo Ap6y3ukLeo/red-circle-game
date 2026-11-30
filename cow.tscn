@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://0a1p5pwke3o5"]
+
+[ext_resource type="Script" uid="uid://donswku6db5lt" path="res://cow.gd" id="1_cow_script"]
+[ext_resource type="PackedScene" path="res://cow_stylized.glb" id="2_cow_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cow"]
+size = Vector3(1.0, 1.5, 2.2)
+
+[node name="Cow" type="CharacterBody3D" groups=["animal"]]
+script = ExtResource("1_cow_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.04)
+shape = SubResource("BoxShape3D_cow")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="CowModel" parent="Visuals" instance=ExtResource("2_cow_model")]
+
+[node name="MouthPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, -1.24)

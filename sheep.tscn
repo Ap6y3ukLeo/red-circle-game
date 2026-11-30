@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://5jiumge4mia5"]
+
+[ext_resource type="Script" uid="uid://bkfeplrtoxxkc" path="res://sheep.gd" id="1_sheep_script"]
+[ext_resource type="PackedScene" path="res://sheep_stylized.glb" id="2_sheep_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sheep"]
+size = Vector3(0.8, 0.9, 1.4)
+
+[node name="Sheep" type="CharacterBody3D" groups=["animal"]]
+script = ExtResource("1_sheep_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_sheep")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="SheepModel" parent="Visuals" instance=ExtResource("2_sheep_model")]
+
+[node name="MouthPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -0.78)

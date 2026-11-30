@@ -1,0 +1,259 @@
+[gd_scene format=3 uid="uid://bdukngeipx43k"]
+
+[ext_resource type="Script" path="res://tasks/breakable_fence.gd" id="1_bfence"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_WoodPost"]
+albedo_color = Color(0.45, 0.28, 0.16, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_WoodRail"]
+albedo_color = Color(0.58, 0.38, 0.22, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Mat_Hay"]
+albedo_color = Color(0.87, 0.68, 0.29, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Water"]
+albedo_color = Color(0.33, 0.65, 0.78, 1)
+roughness = 0.22
+
+[sub_resource type="BoxShape3D" id="Wall_EW_Shape"]
+size = Vector3(39.6, 3.2, 0.45)
+
+[sub_resource type="BoxShape3D" id="Wall_NS_Shape"]
+size = Vector3(0.45, 3.2, 39.6)
+
+[sub_resource type="BoxMesh" id="Rail_EW_Mesh"]
+material = SubResource("Mat_WoodRail")
+size = Vector3(39.3, 0.14, 0.1)
+
+[sub_resource type="BoxMesh" id="Rail_NS_Mesh"]
+material = SubResource("Mat_WoodRail")
+size = Vector3(0.1, 0.14, 39.3)
+
+[sub_resource type="BoxMesh" id="Post_Mesh"]
+material = SubResource("Mat_WoodPost")
+size = Vector3(0.22, 1.35, 0.22)
+
+[sub_resource type="CylinderMesh" id="Hay_Mesh"]
+material = SubResource("Mat_Hay")
+top_radius = 0.65
+bottom_radius = 0.65
+height = 1.05
+radial_segments = 16
+
+[sub_resource type="CylinderShape3D" id="Hay_Shape"]
+radius = 0.65
+height = 1.05
+
+[sub_resource type="BoxMesh" id="Trough_Body_Mesh"]
+material = SubResource("Mat_WoodPost")
+size = Vector3(2.4, 0.55, 0.95)
+
+[sub_resource type="BoxMesh" id="Trough_Water_Mesh"]
+material = SubResource("Mat_Water")
+size = Vector3(2.16, 0.08, 0.72)
+
+[sub_resource type="BoxShape3D" id="Trough_Shape"]
+size = Vector3(2.4, 0.6, 0.95)
+
+[node name="Fences" type="Node3D"]
+
+[node name="Wall_North" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.0, 0, -29.6)
+script = ExtResource("1_bfence")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("Wall_EW_Shape")
+[node name="RailLow" type="MeshInstance3D" parent="Wall_North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+mesh = SubResource("Rail_EW_Mesh")
+[node name="RailHigh" type="MeshInstance3D" parent="Wall_North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("Rail_EW_Mesh")
+
+[node name="Wall_South" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.0, 0, 9.6)
+script = ExtResource("1_bfence")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("Wall_EW_Shape")
+[node name="RailLow" type="MeshInstance3D" parent="Wall_South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+mesh = SubResource("Rail_EW_Mesh")
+[node name="RailHigh" type="MeshInstance3D" parent="Wall_South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("Rail_EW_Mesh")
+
+[node name="Wall_West" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.6, 0, -10.0)
+script = ExtResource("1_bfence")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_West"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("Wall_NS_Shape")
+[node name="RailLow" type="MeshInstance3D" parent="Wall_West"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+mesh = SubResource("Rail_NS_Mesh")
+[node name="RailHigh" type="MeshInstance3D" parent="Wall_West"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("Rail_NS_Mesh")
+
+[node name="Wall_East" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -10.0)
+script = ExtResource("1_bfence")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_East"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("Wall_NS_Shape")
+[node name="RailLow" type="MeshInstance3D" parent="Wall_East"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+mesh = SubResource("Rail_NS_Mesh")
+[node name="RailHigh" type="MeshInstance3D" parent="Wall_East"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("Rail_NS_Mesh")
+
+[node name="Posts" type="Node3D" parent="."]
+[node name="Post_0" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.6, 0.675, -29.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_1" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.6, 0.675, -24.7)
+mesh = SubResource("Post_Mesh")
+[node name="Post_2" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.6, 0.675, -19.8)
+mesh = SubResource("Post_Mesh")
+[node name="Post_3" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.6, 0.675, -14.9)
+mesh = SubResource("Post_Mesh")
+[node name="Post_4" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.6, 0.675, -10.0)
+mesh = SubResource("Post_Mesh")
+[node name="Post_5" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.6, 0.675, -5.1)
+mesh = SubResource("Post_Mesh")
+[node name="Post_6" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.6, 0.675, -0.2)
+mesh = SubResource("Post_Mesh")
+[node name="Post_7" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.6, 0.675, 4.7)
+mesh = SubResource("Post_Mesh")
+[node name="Post_8" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.6, 0.675, 9.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_9" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.7, 0.675, -29.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_10" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.7, 0.675, 9.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_11" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.8, 0.675, -29.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_12" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.8, 0.675, 9.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_13" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.9, 0.675, -29.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_14" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.9, 0.675, 9.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_15" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.0, 0.675, -29.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_16" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.0, 0.675, 9.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_17" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 0.675, -29.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_18" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 0.675, 9.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_19" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.675, -29.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_20" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.675, 9.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_21" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0.675, -29.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_22" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0.675, 9.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_23" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.675, -29.6)
+mesh = SubResource("Post_Mesh")
+[node name="Post_24" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.675, -24.7)
+mesh = SubResource("Post_Mesh")
+[node name="Post_25" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.675, -19.8)
+mesh = SubResource("Post_Mesh")
+[node name="Post_26" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.675, -14.9)
+mesh = SubResource("Post_Mesh")
+[node name="Post_27" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.675, -10.0)
+mesh = SubResource("Post_Mesh")
+[node name="Post_28" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.675, -5.1)
+mesh = SubResource("Post_Mesh")
+[node name="Post_29" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.675, -0.2)
+mesh = SubResource("Post_Mesh")
+[node name="Post_30" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.675, 4.7)
+mesh = SubResource("Post_Mesh")
+[node name="Post_31" type="MeshInstance3D" parent="Posts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.675, 9.6)
+mesh = SubResource("Post_Mesh")
+
+[node name="Props" type="Node3D" parent="."]
+[node name="HayBale_Barn1" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 0.525, -15.2)
+[node name="Mesh" type="MeshInstance3D" parent="Props/HayBale_Barn1"]
+mesh = SubResource("Hay_Mesh")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/HayBale_Barn1"]
+shape = SubResource("Hay_Shape")
+[node name="HayBale_Barn2" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.35, 0.525, -14.8)
+[node name="Mesh" type="MeshInstance3D" parent="Props/HayBale_Barn2"]
+mesh = SubResource("Hay_Mesh")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/HayBale_Barn2"]
+shape = SubResource("Hay_Shape")
+[node name="HayBale_BarnTop" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1, 1.575, -15.0)
+[node name="Mesh" type="MeshInstance3D" parent="Props/HayBale_BarnTop"]
+mesh = SubResource("Hay_Mesh")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/HayBale_BarnTop"]
+shape = SubResource("Hay_Shape")
+[node name="HayBale_East1" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.525, -12.6)
+[node name="Mesh" type="MeshInstance3D" parent="Props/HayBale_East1"]
+mesh = SubResource("Hay_Mesh")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/HayBale_East1"]
+shape = SubResource("Hay_Shape")
+[node name="HayBale_East2" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.525, -11.7)
+[node name="Mesh" type="MeshInstance3D" parent="Props/HayBale_East2"]
+mesh = SubResource("Hay_Mesh")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/HayBale_East2"]
+shape = SubResource("Hay_Shape")
+[node name="HayBale_South" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.525, 5.4)
+[node name="Mesh" type="MeshInstance3D" parent="Props/HayBale_South"]
+mesh = SubResource("Hay_Mesh")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/HayBale_South"]
+shape = SubResource("Hay_Shape")
+
+[node name="WaterTrough" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1.0, 0, -0.258819, 0, 0.965926, -8.6, 0.275, -6.4)
+[node name="Body" type="MeshInstance3D" parent="Props/WaterTrough"]
+mesh = SubResource("Trough_Body_Mesh")
+[node name="Water" type="MeshInstance3D" parent="Props/WaterTrough"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("Trough_Water_Mesh")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/WaterTrough"]
+shape = SubResource("Trough_Shape")

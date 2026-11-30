@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bucxxmti8rxvh"]
+
+[ext_resource type="Script" uid="uid://bp8c05cednxk0" path="res://pig_2.gd" id="1_kqkba"]
+[ext_resource type="PackedScene" path="res://pig_stylized.glb" id="2_pig_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pig"]
+size = Vector3(0.55, 0.7, 1.12)
+
+[node name="Pig2" type="CharacterBody3D" groups=["animal"]]
+script = ExtResource("1_kqkba")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.03)
+shape = SubResource("BoxShape3D_pig")
+
+[node name="Visuals" type="Node3D" parent="."]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+
+[node name="PigModel" parent="Visuals" instance=ExtResource("2_pig_model")]
+
+[node name="MouthPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, -0.68)

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bqibhp6ex3oy1"]
+
+[ext_resource type="Script" uid="uid://c51eedycnq3y7" path="res://button_post.gd" id="1_pjk2h"]
+[ext_resource type="PackedScene" uid="uid://dun0lw5mlrplu" path="res://button1.glb" id="1_r1mvt"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s2u8x"]
+radius = 0.16
+height = 1.05
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_s2u8x"]
+radius = 0.34
+
+[node name="ButtonPost" type="StaticBody3D" unique_id=1038795607]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+script = ExtResource("1_pjk2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1875920695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+shape = SubResource("CylinderShape3D_s2u8x")
+
+[node name="Visuals" type="Node3D" parent="." unique_id=342927784]
+
+[node name="button1" parent="Visuals" unique_id=288617254 instance=ExtResource("1_r1mvt")]
+
+[node name="ButtonArea" type="Area3D" parent="." unique_id=121390594]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ButtonArea" unique_id=945730459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+shape = SubResource("SphereShape3D_s2u8x")

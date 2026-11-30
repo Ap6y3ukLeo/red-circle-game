@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "ziva-godot": {
+      "type": "stdio",
+      "command": "C:\\Users\\nmonashkin\\AppData\\Roaming\\ziva-local\\bin\\zivacode.exe",
+      "args": [
+        "--mcp-bridge",
+        "--godot-bin",
+        "C:/Users/nmonashkin/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64.exe",
+        "--upstream",
+        "http://localhost:7012/api/mcp"
+      ]
+    }
+  }
+}

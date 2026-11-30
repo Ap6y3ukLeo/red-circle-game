@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://dpuu6wx58j28a"]
+
+[ext_resource type="Script" uid="uid://ycbwwnw7dxwt" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://boniddlaoieai" path="res://Idle.fbx" id="2_onrkg"]
+[ext_resource type="Texture2D" uid="uid://d16v3bgiaxjxy" path="res://model_texture_pbr_20250901.png" id="3_i3pqv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s2u8x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s2u8x"]
+size = Vector3(1.2, 2, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onrkg"]
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0)
+albedo_texture = ExtResource("3_i3pqv")
+
+[node name="Player" type="CharacterBody3D" unique_id=142115383]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.4064269, 0)
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1799809723]
+shape = SubResource("CapsuleShape3D_s2u8x")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1711442808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+spring_length = 5.0
+margin = 0.1
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=915723499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+current = true
+
+[node name="PushArea" type="Area3D" parent="." unique_id=919374404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11287278, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PushArea" unique_id=1996232884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012635231, 0)
+shape = SubResource("BoxShape3D_s2u8x")
+
+[node name="Visuals" type="Node3D" parent="." unique_id=154691136]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Idle" parent="Visuals" unique_id=31545321 instance=ExtResource("2_onrkg")]
+transform = Transform3D(200, 0, 0, 0, 200, 0, 0, 0, 200, 0, -1.1694474, 0)
+
+[node name="Skeleton3D" parent="Visuals/Idle" index="0" unique_id=144328671]
+bones/0/position = Vector3(2.2090222e-05, 0.0040725674, -9.602532e-06)
+bones/0/rotation = Quaternion(-0.031933133, -0.026162628, -0.0718244, 0.9965627)
+bones/1/rotation = Quaternion(-0.061748244, -0.0078109987, 0.07400502, 0.99531376)
+bones/2/rotation = Quaternion(0.013737464, -0.00257086, 0.022745972, 0.9996437)
+bones/3/rotation = Quaternion(0.014040246, -0.0044012563, 0.022112425, 0.9996472)
+bones/4/rotation = Quaternion(0.07382839, 0.0006505814, -0.053935744, 0.99581116)
+bones/5/rotation = Quaternion(-0.08819897, -0.010694681, 0.004673482, 0.9960345)
+bones/7/rotation = Quaternion(-0.6036793, -0.39458248, 0.54742086, -0.4245072)
+bones/8/rotation = Quaternion(0.4278714, 0.0026007555, -0.106688365, 0.89751714)
+bones/9/rotation = Quaternion(0.01061101, -0.06263493, 0.17768104, 0.9820356)
+bones/10/rotation = Quaternion(0.034334164, 0.10487595, 0.11350627, 0.9873898)
+bones/11/rotation = Quaternion(0.08453481, 0.46392575, 0.038847677, 0.88097537)
+bones/12/rotation = Quaternion(0.19000867, 0.018955525, -0.044693477, 0.9805815)
+bones/13/rotation = Quaternion(0.13668776, 0.072904885, 0.16907373, 0.9733527)
+bones/15/rotation = Quaternion(0.59635454, -0.3981657, 0.5629377, 0.4110068)
+bones/16/rotation = Quaternion(0.31193215, -0.07801789, 0.042653132, 0.9459346)
+bones/17/rotation = Quaternion(0.013328774, 0.07976787, -0.22761403, 0.9703872)
+bones/18/rotation = Quaternion(0.012009268, -0.13053049, -0.0759785, 0.9884558)
+bones/19/rotation = Quaternion(0.18687692, 0.008886921, 0.045953896, 0.9812677)
+bones/20/rotation = Quaternion(0.044117562, -0.0068936488, 0.08714393, 0.9951945)
+bones/21/rotation = Quaternion(0.2457931, -0.02920001, 0.009205933, 0.9688387)
+bones/23/rotation = Quaternion(0.06253072, 0.123455815, 0.98593473, -0.093709014)
+bones/24/rotation = Quaternion(-0.40622917, -0.062828526, 0.013342612, 0.91151106)
+bones/25/rotation = Quaternion(0.6257312, -0.05637306, -0.0065016523, 0.77797186)
+bones/26/rotation = Quaternion(0.35812053, -0.15993421, 0.06344265, 0.91768503)
+bones/28/rotation = Quaternion(-0.061492134, -0.054575063, 0.9932043, -0.08237462)
+bones/29/rotation = Quaternion(-0.072046764, 0.050572038, 0.008611637, 0.9960811)
+bones/30/rotation = Quaternion(0.48262155, 0.008193175, -0.03541958, 0.8750742)
+bones/31/rotation = Quaternion(0.36686227, 0.16343105, -0.063945994, 0.9135717)
+
+[node name="obj1" parent="Visuals/Idle/Skeleton3D" index="0" unique_id=1183281107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0007783007, 0)
+material_override = SubResource("StandardMaterial3D_onrkg")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/Idle/Skeleton3D" index="1" unique_id=1508698841]
+transform = Transform3D(0.99826074, 0.009378881, -0.058205348, -0.010097869, 0.9998762, -0.012070343, 0.05808494, 0.012637064, 0.9982316, -8.13503e-07, 0.0068318555, -0.00044255305)
+bone_name = "mixamorig_Neck"
+bone_idx = 4
+
+[node name="CameraPos" type="Marker3D" parent="Visuals/Idle/Skeleton3D/BoneAttachment3D" unique_id=2128381403]
+transform = Transform3D(1, 1.1059456e-09, 3.7252903e-08, -2.2700988e-09, 1.0000021, 2.7939677e-09, 6.7055225e-08, 5.5879354e-09, 1.0000024, 6.0958886e-05, 0.0018892246, 0.0013487777)
+
+[node name="Head" type="Node3D" parent="." unique_id=1965940207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7255212, 0)
+
+[node name="FirstPersonCamera" type="Camera3D" parent="Head" unique_id=128207081]
+current = true
+
+[node name="GrabPoint" type="Marker3D" parent="." unique_id=490904180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5130558, -0.1404988)
+
+[node name="HandPoint" type="Marker3D" parent="." unique_id=490904181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.45, -0.55)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1281003070]
+
+[node name="Crosshair" type="ColorRect" parent="CanvasLayer" unique_id=940335786]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -578.0
+offset_top = -326.0
+offset_right = -574.0
+offset_bottom = -322.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[editable path="Visuals/Idle"]

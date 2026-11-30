@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cchicknest001"]
+
+[ext_resource type="Script" path="res://tasks/task_zone.gd" id="1_tz"]
+[ext_resource type="PackedScene" path="res://assets/props/chicken_nest.glb" id="2_nst"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_nst"]
+height = 0.9
+radius = 0.72
+
+[node name="ChickenNest" type="Area3D" groups=["animal_task"]]
+script = ExtResource("1_tz")
+zone_type = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_nst")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="NestMesh" parent="Visuals" instance=ExtResource("2_nst")]

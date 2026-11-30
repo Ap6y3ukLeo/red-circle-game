@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cmudpuddle001"]
+
+[ext_resource type="Script" path="res://tasks/task_zone.gd" id="1_tz"]
+[ext_resource type="PackedScene" path="res://assets/props/mud_puddle.glb" id="2_mud"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mud"]
+height = 1.2
+radius = 1.35
+
+[node name="MudPuddle" type="Area3D" groups=["animal_task"]]
+script = ExtResource("1_tz")
+zone_type = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_mud")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="MudMesh" parent="Visuals" instance=ExtResource("2_mud")]

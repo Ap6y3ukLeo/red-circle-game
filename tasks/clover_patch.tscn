@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ccloverpat001"]
+
+[ext_resource type="Script" path="res://tasks/task_zone.gd" id="1_tz"]
+[ext_resource type="PackedScene" path="res://assets/props/clover_patch.glb" id="2_clv"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_clv"]
+height = 1.2
+radius = 0.95
+
+[node name="CloverPatch" type="Area3D" groups=["animal_task"]]
+script = ExtResource("1_tz")
+zone_type = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_clv")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="CloverMesh" parent="Visuals" instance=ExtResource("2_clv")]
